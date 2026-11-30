@@ -8,4 +8,3 @@ Expenses
 DashPrise
 PaperSieve
 ing-sw-2026-piscaglia-polise-pellizzari-polinelli
-GymBuddy
