@@ -26,7 +26,7 @@
 
 <!-- PROJECTS:START -->
 <p align="center">
-  <a href="https://github.com/tommipisca/PaperSieve"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-papersieve-dark.svg"><img src="./assets/card-papersieve-light.svg" alt="PaperSieve" width="49%"></picture></a>
+  <a href="https://github.com/tommipisca/PaperSieve"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-papersieve-dark.svg"><img src="./assets/card-papersieve-light.svg" alt="PaperSieve project, with a live page" width="49%"></picture></a>
   <a href="https://github.com/tommipisca/DashPrise"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-dashprise-dark.svg"><img src="./assets/card-dashprise-light.svg" alt="DashPrise" width="49%"></picture></a>
   <br>
   <a href="https://github.com/tommipisca/Expenses"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-expenses-dark.svg"><img src="./assets/card-expenses-light.svg" alt="Expenses" width="49%"></picture></a>
@@ -37,7 +37,17 @@
 </p>
 <!-- PROJECTS:END -->
 
+<!-- PAGES:START -->
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/divider-2-dark.svg"><img src="./assets/divider-2-light.svg" alt="" width="100%"></picture></p>
+
+## Live pages
+
+<p align="center">
+  <a href="https://tommipisca.github.io/PaperSieve/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/page-papersieve-dark.svg"><img src="./assets/page-papersieve-light.svg" alt="Open the PaperSieve web page: Search arXiv papers, keep the ones worth reading and let the rest go." width="100%"></picture></a>
+</p>
+<!-- PAGES:END -->
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/divider-3-dark.svg"><img src="./assets/divider-3-light.svg" alt="" width="100%"></picture></p>
 
 ## Tech stack
 
@@ -51,7 +61,7 @@
   <a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=flask,fastapi,electron,sqlite,threejs,linux,git,figma" alt="Flask, FastAPI, Electron, SQLite, Three.js, Linux, Git and Figma"></a>
 </p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/divider-3-dark.svg"><img src="./assets/divider-3-light.svg" alt="" width="100%"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/divider-4-dark.svg"><img src="./assets/divider-4-light.svg" alt="" width="100%"></picture></p>
 
 ## Contact
 

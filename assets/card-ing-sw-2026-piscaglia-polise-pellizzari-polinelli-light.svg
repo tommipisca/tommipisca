@@ -11,6 +11,7 @@
   </defs>
   <g clip-path="url(#c4c)"><rect x="0" y="0" width="880" height="3" fill="url(#c4g)"/></g>
   <text x="20" y="40" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2328">Mesos</text>
+  
   <rect x="363.2" y="24" width="56.8" height="20" rx="10" fill="none" stroke="#0EA5A4"/>
   <text x="391.6" y="38" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#0EA5A4">v1.0.0</text>
   <text x="20" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" fill="#59636e">Mesos, the board game, brought to the screen in Java.</text><text x="20" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" fill="#59636e">Built as a team project for the Software Engineering</text><text x="20" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" fill="#59636e">course at Politecnico di Milano.</text>

@@ -18,10 +18,10 @@ const NOW = new Date();
 const THEMES = {
   light: {
     bg: '#ffffff', fg: '#1f2328', muted: '#59636e', border: '#d1d9e0', subtle: '#f6f8fa', link: '#0969da',
-    violet: '#6C63FF', teal: '#0EA5A4', navy: '#1F4E79', pac: '#f2b705',  },
+    violet: '#6C63FF', teal: '#0EA5A4', navy: '#1F4E79', pac: '#f2b705', tealText: '#0b7a79' },
   dark: {
     bg: '#0d1117', fg: '#f0f6fc', muted: '#9198a1', border: '#3d444d', subtle: '#151b23', link: '#4493f8',
-    violet: '#8b84ff', teal: '#2cc5c3', navy: '#5b8fc4', pac: '#ffd43b',  },
+    violet: '#8b84ff', teal: '#2cc5c3', navy: '#5b8fc4', pac: '#ffd43b', tealText: '#2cc5c3' },
 };
 const LANG_COLORS = {
   'C#': '#178600', Swift: '#F05138', Python: '#3572A5', Java: '#b07219', JavaScript: '#f1e05a', TypeScript: '#3178c6',
@@ -77,6 +77,27 @@ async function gh(path) {
   return res.json();
 }
 
+// ---------- live pages ----------
+const decode = (s) => s.replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+// The GitHub Pages site of a repository, or null. Its description is the one the page gives search engines;
+// the repository description stands in when the page has none or does not answer.
+async function loadPage(r) {
+  if (!r.has_pages) return null;
+  const url = `https://${USER}.github.io/${r.name}/`;
+  let desc = '';
+  try {
+    const res = await fetch(url, { headers: { 'User-Agent': 'profile-readme-generator' }, signal: AbortSignal.timeout(10000) });
+    if (res.status === 404) return null; // Pages is on, but nothing has been published yet
+    if (res.ok) {
+      const tag = (await res.text()).match(/<meta\b[^>]*\bname="description"[^>]*>/i)?.[0];
+      desc = decode(tag?.match(/\bcontent="([^"]*)"/i)?.[1] ?? '').replace(/\s+/g, ' ').trim();
+    }
+  } catch (error) {
+    console.warn(`${url} did not answer (${error.message}): using the repository description`);
+  }
+  return { url, address: url.replace(/^https:\/\/|\/$/g, ''), desc: desc || r.desc };
+}
+
 async function loadRepos() {
   const all = await gh(`/users/${USER}/repos?type=owner&per_page=100&sort=pushed`);
   // Only the repositories listed in scripts/projects.txt are shown (one name per line, # for comments).
@@ -99,6 +120,7 @@ async function loadRepos() {
     r.downloads = published.reduce((n, x) => n + x.assets.reduce((m, a) => m + a.download_count, 0), 0);
     const commits = await gh(`/repos/${USER}/${r.name}/commits?per_page=1`);
     r.lastCommit = commits?.[0]?.commit?.message?.split('\n')[0] || '';
+    r.page = await loadPage(r);
   }
   repos.sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at));
   return repos;
@@ -163,8 +185,9 @@ function footer(t) {
 // A yellow character with an opening and closing mouth crosses each divider, eating the dots.
 // Each divider is its own image; divider i starts after i * SLOT seconds and runs in the opposite
 // direction of the previous one, so together they look like one character zigzagging down the page.
-const DIVIDERS = 4, SLOT = 4, CYCLE = DIVIDERS * SLOT, START = -120, END = 1020;
-function chomp(t, i) {
+const SLOT = 4, START = -120, END = 1020;
+function chomp(t, i, count) {
+  const CYCLE = count * SLOT;
   const left = i % 2 === 1;
   const pct = ((SLOT / CYCLE) * 100).toFixed(3);
   let dots = '';
@@ -255,8 +278,13 @@ function now(t, repo) {
 // ---------- project card ----------
 function card(t, r, idx) {
   const W = 440, H = 188;
-  const ver = r.latestTag || 'no release';
-  const verW = ver.length * 6.8 + 16;
+  // A live page takes the place of "no release" and sits next to a real version.
+  const ver = r.latestTag || (r.page ? '' : 'no release');
+  const verW = ver ? ver.length * 6.8 + 16 : 0;
+  const liveW = 84, liveX = W - 20 - verW - (ver ? 8 : 0) - liveW;
+  const live = r.page ? `<rect x="${liveX}" y="24" width="${liveW}" height="20" rx="10" fill="${t.teal}" fill-opacity="0.12" stroke="${t.teal}"/>
+  <circle cx="${liveX + 14}" cy="34" r="3.5" fill="${t.teal}"/>
+  <text x="${liveX + 23}" y="38" font-family="${FONT}" font-size="11" font-weight="600" fill="${t.tealText}">live page</text>` : '';
   const lines = wrap(r.desc, 58, 3);
   let tx = 20, topics = '';
   for (const tag of r.tags) {
@@ -275,13 +303,40 @@ function card(t, r, idx) {
   <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="12" fill="${t.bg}" stroke="${t.border}"/>
   ${topBar(t, W, `c${idx}`).replace('height="100%"', `height="${H - 1}"`)}
   <text x="20" y="40" font-family="${FONT}" font-size="18" font-weight="700" fill="${t.fg}">${esc(r.displayName)}</text>
-  <rect x="${W - 20 - verW}" y="24" width="${verW}" height="20" rx="10" fill="none" stroke="${r.latestTag ? t.teal : t.border}"/>
-  <text x="${W - 20 - verW / 2}" y="38" text-anchor="middle" font-family="${MONO}" font-size="11" fill="${r.latestTag ? t.teal : t.muted}">${esc(ver)}</text>
+  ${live}
+  ${ver && `<rect x="${W - 20 - verW}" y="24" width="${verW}" height="20" rx="10" fill="none" stroke="${r.latestTag ? t.teal : t.border}"/>
+  <text x="${W - 20 - verW / 2}" y="38" text-anchor="middle" font-family="${MONO}" font-size="11" fill="${r.latestTag ? t.teal : t.muted}">${esc(ver)}</text>`}
   ${lines.map((l, j) => `<text x="20" y="${68 + j * 18}" font-family="${FONT}" font-size="13" fill="${t.muted}">${esc(l)}</text>`).join('')}
   ${topics}
   <circle cx="25" cy="166" r="5" fill="${LANG_COLORS[r.language] || LANG_COLORS.Other}"/>
   <text x="36" y="170" font-family="${FONT}" font-size="12" fill="${t.muted}">${esc(r.language || 'Code')}</text>
   <text x="${20 + langW}" y="170" font-family="${FONT}" font-size="12" fill="${t.muted}">${esc(parts.join('   ·   '))}</text>`, `${r.displayName} project card`);
+}
+
+// ---------- live page card ----------
+// Drawn as a browser window, so it reads as a website and not as one more project.
+function pageCard(t, r) {
+  const W = 900;
+  const lines = wrap(r.page.desc, 115, 2);
+  const H = 132 + lines.length * 18;
+  const by = H - 44; // top of the button
+  return svg(W, H, `
+  <defs><clipPath id="pc"><rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="12"/></clipPath></defs>
+  <g clip-path="url(#pc)">
+    <rect width="${W}" height="${H}" fill="${t.bg}"/>
+    <rect width="${W}" height="40" fill="${t.subtle}"/>
+    <path d="M0 40H${W}" stroke="${t.border}"/>
+  </g>
+  <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="12" fill="none" stroke="${t.border}"/>
+  <circle cx="22" cy="20" r="5" fill="${t.violet}"/><circle cx="39" cy="20" r="5" fill="${t.teal}"/><circle cx="56" cy="20" r="5" fill="${t.pac}"/>
+  <rect x="80" y="8" width="${W - 100}" height="24" rx="12" fill="${t.bg}" stroke="${t.border}"/>
+  <text x="96" y="24.5" font-family="${MONO}" font-size="13" fill="${t.muted}">${esc(r.page.address)}</text>
+  <text x="20" y="74" font-family="${FONT}" font-size="19" font-weight="700" fill="${t.fg}">${esc(r.displayName)}</text>
+  ${lines.map((l, j) => `<text x="20" y="${98 + j * 18}" font-family="${FONT}" font-size="14" fill="${t.muted}">${esc(l)}</text>`).join('')}
+  <text x="20" y="${by + 20}" font-family="${FONT}" font-size="13" fill="${t.muted}">Web page of the <tspan font-weight="700" fill="${t.fg}">${esc(r.displayName)}</tspan> project</text>
+  <rect x="${W - 136}" y="${by}" width="116" height="30" rx="15" fill="${t.tealText}"/>
+  <text x="${W - 120}" y="${by + 19.5}" font-family="${FONT}" font-size="13" font-weight="600" fill="${t.bg}">Open page</text>
+  <path d="M${W - 46} ${by + 19}l8 -8m-6.5 0h6.5v6.5" fill="none" stroke="${t.bg}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`, `${r.displayName} web page`);
 }
 
 // ---------- stats ----------
@@ -313,7 +368,7 @@ const picture = (base, alt, width) =>
 function replaceBlock(md, key, content) {
   const re = new RegExp(`(<!-- ${key}:START -->)[\\s\\S]*?(<!-- ${key}:END -->)`);
   if (!re.test(md)) throw new Error(`Marker ${key} missing in README.md`);
-  return md.replace(re, `$1\n${content}\n$2`);
+  return md.replace(re, (_, start, end) => `${start}\n${content}\n${end}`);
 }
 
 // ---------- main ----------
@@ -323,14 +378,13 @@ if (!repos.length) throw new Error('No public repositories found');
 
 await saveThemed('header', header);
 await saveThemed('footer', footer);
-await saveThemed('about', about);for (let i = 0; i < DIVIDERS; i++) await saveThemed(`divider-${i}`, (t) => chomp(t, i));
+await saveThemed('about', about);
 await saveThemed('now', (t) => now(t, repos[0]));
 
 const slug = (r) => r.name.toLowerCase();
 for (const [i, r] of repos.entries()) await saveThemed(`card-${slug(r)}`, (t) => card(t, r, i));
-// Remove cards of projects no longer listed in projects.txt.
-const keep = new Set(repos.flatMap((r) => Object.keys(THEMES).map((t) => `card-${slug(r)}-${t}.svg`)));
-for (const f of await readdir(OUT)) if (f.startsWith('card-') && !keep.has(f)) await unlink(join(OUT, f));
+const pages = repos.filter((r) => r.page);
+for (const r of pages) await saveThemed(`page-${slug(r)}`, (t) => pageCard(t, r));
 
 const bytes = {};
 for (const r of repos) for (const [l, b] of Object.entries(r.languagesBytes)) bytes[l] = (bytes[l] || 0) + b;
@@ -344,11 +398,26 @@ await saveThemed('languages', (t) => languages(t, top));
 let md = await readFile(join(ROOT, 'README.md'), 'utf8');
 md = replaceBlock(md, 'NOW', `<p align="center">\n  <a href="${repos[0].html_url}">${picture('now', `Currently working on ${repos[0].displayName}`, '100%')}</a>\n</p>`);
 // Cards go two per row; each row is its own line, so an odd last card ends up centered on its own.
-const cardLinks = repos.map((r) => `<a href="${r.html_url}">${picture(`card-${slug(r)}`, r.displayName, '49%')}</a>`);
+const cardLinks = repos.map((r) => `<a href="${r.html_url}">${picture(`card-${slug(r)}`, r.page ? `${r.displayName} project, with a live page` : r.displayName, '49%')}</a>`);
 const rows = [];
 for (let i = 0; i < cardLinks.length; i += 2) rows.push('  ' + cardLinks.slice(i, i + 2).join('\n  '));
 md = replaceBlock(md, 'PROJECTS', `<p align="center">\n${rows.join('\n  <br>\n')}\n</p>`);
+// The whole section, divider included, is left out while no project has a page.
+const pageLinks = pages.map((r) => `  <a href="${esc(r.page.url)}">${picture(`page-${slug(r)}`, `Open the ${r.displayName} web page${r.page.desc && `: ${r.page.desc}`}`, '100%')}</a>`);
+md = replaceBlock(md, 'PAGES', pages.length
+  ? `<p align="center">${picture('divider-0', '', '100%')}</p>\n\n## Live pages\n\n<p align="center">\n${pageLinks.join('\n  <br>\n')}\n</p>`
+  : '');
 md = replaceBlock(md, 'UPDATED', `<p align="center"><sub>Updated automatically every night · last run ${fmtDate(NOW)}</sub></p>`);
+// Dividers are numbered from the top, so the character keeps zigzagging when a section comes or goes.
+let dividers = 0;
+md = md.replace(/divider-\d+-dark(.*?)divider-\d+-light/g, (_, between) => {
+  const i = dividers++;
+  return `divider-${i}-dark${between}divider-${i}-light`;
+});
+for (let i = 0; i < dividers; i++) await saveThemed(`divider-${i}`, (t) => chomp(t, i, dividers));
 await writeFile(join(ROOT, 'README.md'), md, 'utf8');
+
+// Remove images the README no longer shows.
+for (const f of await readdir(OUT)) if (/^(card|page|divider)-/.test(f) && !md.includes(`./assets/${f}"`)) await unlink(join(OUT, f));
 
 console.log(`Generated assets for ${repos.length} public repos: ${repos.map((r) => r.name).join(', ')}`);

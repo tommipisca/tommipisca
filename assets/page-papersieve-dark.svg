@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="150" viewBox="0 0 900 150" role="img" aria-label="PaperSieve web page">
+  <defs><clipPath id="pc"><rect x="0.5" y="0.5" width="899" height="149" rx="12"/></clipPath></defs>
+  <g clip-path="url(#pc)">
+    <rect width="900" height="150" fill="#0d1117"/>
+    <rect width="900" height="40" fill="#151b23"/>
+    <path d="M0 40H900" stroke="#3d444d"/>
+  </g>
+  <rect x="0.5" y="0.5" width="899" height="149" rx="12" fill="none" stroke="#3d444d"/>
+  <circle cx="22" cy="20" r="5" fill="#8b84ff"/><circle cx="39" cy="20" r="5" fill="#2cc5c3"/><circle cx="56" cy="20" r="5" fill="#ffd43b"/>
+  <rect x="80" y="8" width="800" height="24" rx="12" fill="#0d1117" stroke="#3d444d"/>
+  <text x="96" y="24.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#9198a1">tommipisca.github.io/PaperSieve</text>
+  <text x="20" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#f0f6fc">PaperSieve</text>
+  <text x="20" y="98" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="14" fill="#9198a1">Search arXiv papers, keep the ones worth reading and let the rest go.</text>
+  <text x="20" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" fill="#9198a1">Web page of the <tspan font-weight="700" fill="#f0f6fc">PaperSieve</tspan> project</text>
+  <rect x="764" y="106" width="116" height="30" rx="15" fill="#2cc5c3"/>
+  <text x="780" y="125.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0d1117">Open page</text>
+  <path d="M854 125l8 -8m-6.5 0h6.5v6.5" fill="none" stroke="#0d1117" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
