@@ -19,6 +19,6 @@
   <rect x="20" y="122" width="98.08000000000001" height="20" rx="10" fill="#0969da" fill-opacity="0.12"/>
       <text x="69.04" y="136" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#0969da">accessibility</text><rect x="124.08000000000001" y="122" width="48.800000000000004" height="20" rx="10" fill="#0969da" fill-opacity="0.12"/>
       <text x="148.48000000000002" y="136" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="11" font-weight="500" fill="#0969da">arxiv</text>
-  <circle cx="25" cy="166" r="5" fill="#3572A5"/>
-  <text x="36" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12" fill="#59636e">Python</text>
-  <text x="96.32000000000001" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12" fill="#59636e">★ 0   ·   updated today</text></svg>
+  <circle cx="25" cy="166" r="5" fill="#3178c6"/>
+  <text x="36" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12" fill="#59636e">TypeScript</text>
+  <text x="123.2" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12" fill="#59636e">★ 0   ·   updated today</text></svg>
