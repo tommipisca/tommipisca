@@ -1,7 +1,8 @@
 # Repositories shown in the profile README, one name per line (case-insensitive).
 # Only public repositories are used: a private name listed here is skipped.
 # Cards are ordered by last update. Description and topics come from each repository's
-# GitHub settings (About section). A project with a GitHub Pages site also gets a card under "Live pages".
+# GitHub settings (About section). A project with a GitHub Pages site also gets a card under "Live pages",
+# after the portfolio, which comes from the repository <user>.github.io.
 Pinboard
 ExamsTrack
 Expenses

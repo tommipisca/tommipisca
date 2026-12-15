@@ -83,7 +83,10 @@ const decode = (s) => s.replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").
 // the repository description stands in when the page has none or does not answer.
 async function loadPage(r) {
   if (!r.has_pages) return null;
-  const url = `https://${USER}.github.io/${r.name}/`;
+  return describePage(`https://${USER}.github.io/${r.name}/`, r.desc);
+}
+
+async function describePage(url, fallback) {
   let desc = '';
   try {
     const res = await fetch(url, { headers: { 'User-Agent': 'profile-readme-generator' }, signal: AbortSignal.timeout(10000) });
@@ -95,7 +98,15 @@ async function loadPage(r) {
   } catch (error) {
     console.warn(`${url} did not answer (${error.message}): using the repository description`);
   }
-  return { url, address: url.replace(/^https:\/\/|\/$/g, ''), desc: desc || r.desc };
+  return { url, address: url.replace(/^https:\/\/|\/$/g, ''), desc: desc || fallback };
+}
+
+// The portfolio: the site of the repository named <user>.github.io, shown first under "Live pages".
+async function loadPortfolio() {
+  const r = await gh(`/repos/${USER}/${USER}.github.io`);
+  if (!r || r.private || r.visibility !== 'public' || !r.has_pages) return null;
+  const page = await describePage(`https://${USER}.github.io/`, r.description || '');
+  return page && { name: 'portfolio', displayName: 'Portfolio', page, note: 'All my projects, each with a widget you can try' };
 }
 
 async function loadRepos() {
@@ -333,7 +344,7 @@ function pageCard(t, r) {
   <text x="96" y="24.5" font-family="${MONO}" font-size="13" fill="${t.muted}">${esc(r.page.address)}</text>
   <text x="20" y="74" font-family="${FONT}" font-size="19" font-weight="700" fill="${t.fg}">${esc(r.displayName)}</text>
   ${lines.map((l, j) => `<text x="20" y="${98 + j * 18}" font-family="${FONT}" font-size="14" fill="${t.muted}">${esc(l)}</text>`).join('')}
-  <text x="20" y="${by + 20}" font-family="${FONT}" font-size="13" fill="${t.muted}">Web page of the <tspan font-weight="700" fill="${t.fg}">${esc(r.displayName)}</tspan> project</text>
+  <text x="20" y="${by + 20}" font-family="${FONT}" font-size="13" fill="${t.muted}">${r.note ? esc(r.note) : `Web page of the <tspan font-weight="700" fill="${t.fg}">${esc(r.displayName)}</tspan> project`}</text>
   <rect x="${W - 136}" y="${by}" width="116" height="30" rx="15" fill="${t.tealText}"/>
   <text x="${W - 120}" y="${by + 19.5}" font-family="${FONT}" font-size="13" font-weight="600" fill="${t.bg}">Open page</text>
   <path d="M${W - 46} ${by + 19}l8 -8m-6.5 0h6.5v6.5" fill="none" stroke="${t.bg}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`, `${r.displayName} web page`);
@@ -383,7 +394,8 @@ await saveThemed('now', (t) => now(t, repos[0]));
 
 const slug = (r) => r.name.toLowerCase();
 for (const [i, r] of repos.entries()) await saveThemed(`card-${slug(r)}`, (t) => card(t, r, i));
-const pages = repos.filter((r) => r.page);
+const portfolio = await loadPortfolio();
+const pages = [...(portfolio ? [portfolio] : []), ...repos.filter((r) => r.page)];
 for (const r of pages) await saveThemed(`page-${slug(r)}`, (t) => pageCard(t, r));
 
 const bytes = {};
@@ -402,8 +414,9 @@ const cardLinks = repos.map((r) => `<a href="${r.html_url}">${picture(`card-${sl
 const rows = [];
 for (let i = 0; i < cardLinks.length; i += 2) rows.push('  ' + cardLinks.slice(i, i + 2).join('\n  '));
 md = replaceBlock(md, 'PROJECTS', `<p align="center">\n${rows.join('\n  <br>\n')}\n</p>`);
-// The whole section, divider included, is left out while no project has a page.
-const pageLinks = pages.map((r) => `  <a href="${esc(r.page.url)}">${picture(`page-${slug(r)}`, `Open the ${r.displayName} web page${r.page.desc && `: ${r.page.desc}`}`, '100%')}</a>`);
+// The whole section, divider included, is left out while there is no page at all.
+const pageLabel = (r) => (r === portfolio ? 'Open my portfolio' : `Open the ${r.displayName} web page`) + (r.page.desc && `: ${r.page.desc}`);
+const pageLinks = pages.map((r) => `  <a href="${esc(r.page.url)}">${picture(`page-${slug(r)}`, pageLabel(r), '100%')}</a>`);
 md = replaceBlock(md, 'PAGES', pages.length
   ? `<p align="center">${picture('divider-0', '', '100%')}</p>\n\n## Live pages\n\n<p align="center">\n${pageLinks.join('\n  <br>\n')}\n</p>`
   : '');

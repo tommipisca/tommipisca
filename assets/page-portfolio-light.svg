@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="150" viewBox="0 0 900 150" role="img" aria-label="Portfolio web page">
+  <defs><clipPath id="pc"><rect x="0.5" y="0.5" width="899" height="149" rx="12"/></clipPath></defs>
+  <g clip-path="url(#pc)">
+    <rect width="900" height="150" fill="#ffffff"/>
+    <rect width="900" height="40" fill="#f6f8fa"/>
+    <path d="M0 40H900" stroke="#d1d9e0"/>
+  </g>
+  <rect x="0.5" y="0.5" width="899" height="149" rx="12" fill="none" stroke="#d1d9e0"/>
+  <circle cx="22" cy="20" r="5" fill="#6C63FF"/><circle cx="39" cy="20" r="5" fill="#0EA5A4"/><circle cx="56" cy="20" r="5" fill="#f2b705"/>
+  <rect x="80" y="8" width="800" height="24" rx="12" fill="#ffffff" stroke="#d1d9e0"/>
+  <text x="96" y="24.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#59636e">tommipisca.github.io</text>
+  <text x="20" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#1f2328">Portfolio</text>
+  <text x="20" y="98" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="14" fill="#59636e">Tommaso Piscaglia builds tools for the web, the desktop and the phone. Try them here, one widget for each project.</text>
+  <text x="20" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" fill="#59636e">All my projects, each with a widget you can try</text>
+  <rect x="764" y="106" width="116" height="30" rx="15" fill="#0b7a79"/>
+  <text x="780" y="125.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#ffffff">Open page</text>
+  <path d="M854 125l8 -8m-6.5 0h6.5v6.5" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>

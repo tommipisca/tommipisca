@@ -43,6 +43,8 @@
 ## Live pages
 
 <p align="center">
+  <a href="https://tommipisca.github.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/page-portfolio-dark.svg"><img src="./assets/page-portfolio-light.svg" alt="Open my portfolio: Tommaso Piscaglia builds tools for the web, the desktop and the phone. Try them here, one widget for each project." width="100%"></picture></a>
+  <br>
   <a href="https://tommipisca.github.io/PaperSieve/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/page-papersieve-dark.svg"><img src="./assets/page-papersieve-light.svg" alt="Open the PaperSieve web page: Search arXiv papers, keep the ones worth reading and let the rest go." width="100%"></picture></a>
 </p>
 <!-- PAGES:END -->
@@ -80,5 +82,5 @@
 </p>
 
 <!-- UPDATED:START -->
-<p align="center"><sub>Updated automatically every night · last run Dec 14, 2026</sub></p>
+<p align="center"><sub>Updated automatically every night · last run Dec 15, 2026</sub></p>
 <!-- UPDATED:END -->
