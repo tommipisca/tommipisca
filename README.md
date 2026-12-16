@@ -16,7 +16,7 @@
 
 <!-- NOW:START -->
 <p align="center">
-  <a href="https://github.com/tommipisca/PaperSieve"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/now-dark.svg"><img src="./assets/now-light.svg" alt="Currently working on PaperSieve" width="100%"></picture></a>
+  <a href="https://github.com/tommipisca/LearningSnake"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/now-dark.svg"><img src="./assets/now-light.svg" alt="Currently working on LearningSnake" width="100%"></picture></a>
 </p>
 <!-- NOW:END -->
 
@@ -26,13 +26,15 @@
 
 <!-- PROJECTS:START -->
 <p align="center">
+  <a href="https://github.com/tommipisca/LearningSnake"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-learningsnake-dark.svg"><img src="./assets/card-learningsnake-light.svg" alt="LearningSnake project, with a live page" width="49%"></picture></a>
   <a href="https://github.com/tommipisca/PaperSieve"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-papersieve-dark.svg"><img src="./assets/card-papersieve-light.svg" alt="PaperSieve project, with a live page" width="49%"></picture></a>
+  <br>
   <a href="https://github.com/tommipisca/DashPrise"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-dashprise-dark.svg"><img src="./assets/card-dashprise-light.svg" alt="DashPrise" width="49%"></picture></a>
-  <br>
   <a href="https://github.com/tommipisca/Expenses"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-expenses-dark.svg"><img src="./assets/card-expenses-light.svg" alt="Expenses" width="49%"></picture></a>
-  <a href="https://github.com/tommipisca/ExamsTrack"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-examstrack-dark.svg"><img src="./assets/card-examstrack-light.svg" alt="ExamsTrack" width="49%"></picture></a>
   <br>
+  <a href="https://github.com/tommipisca/ExamsTrack"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-examstrack-dark.svg"><img src="./assets/card-examstrack-light.svg" alt="ExamsTrack" width="49%"></picture></a>
   <a href="https://github.com/tommipisca/ing-sw-2026-piscaglia-polise-pellizzari-polinelli"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-ing-sw-2026-piscaglia-polise-pellizzari-polinelli-dark.svg"><img src="./assets/card-ing-sw-2026-piscaglia-polise-pellizzari-polinelli-light.svg" alt="Mesos" width="49%"></picture></a>
+  <br>
   <a href="https://github.com/tommipisca/Pinboard"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-pinboard-dark.svg"><img src="./assets/card-pinboard-light.svg" alt="Pinboard" width="49%"></picture></a>
 </p>
 <!-- PROJECTS:END -->
@@ -44,6 +46,8 @@
 
 <p align="center">
   <a href="https://tommipisca.github.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/page-portfolio-dark.svg"><img src="./assets/page-portfolio-light.svg" alt="Open my portfolio: Tools for web, desktop and phone: try them here, one widget for each project." width="100%"></picture></a>
+  <br>
+  <a href="https://tommipisca.github.io/LearningSnake/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/page-learningsnake-dark.svg"><img src="./assets/page-learningsnake-light.svg" alt="Open the LearningSnake web page: Four guided courses: build Snake in Python, learn PyTorch from zero, and train neural networks that learn to play it." width="100%"></picture></a>
   <br>
   <a href="https://tommipisca.github.io/PaperSieve/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/page-papersieve-dark.svg"><img src="./assets/page-papersieve-light.svg" alt="Open the PaperSieve web page: Search arXiv papers, keep the ones worth reading and let the rest go." width="100%"></picture></a>
 </p>
